@@ -1,0 +1,149 @@
+
+.container {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.logo {
+  margin-bottom: 40px;
+}
+.rcolor{
+  color: #FF0000;
+}
+.ycolor{
+  color:#FFFF00
+}
+.bcolor{
+  color:#0000FF
+}
+.gcolor{
+  color:#008000
+}
+.pcolor{
+  color:#800080
+}
+.wcolor{
+  color:#ffffff
+}
+
+.search-container {
+  display: flex;
+  align-items: center;
+  width: 600px;
+  height: 60px;
+  background-color: white;
+  border-radius: 40px;
+  padding: 8px 12px;
+  gap: 10px;
+  margin:auto;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+}
+
+.icon-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #202124;
+  padding: 8px;
+  cursor: pointer;
+}
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  font-feature-settings: 'liga';
+  -webkit-font-feature-settings: 'liga';
+}
+
+.ai-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 14px;
+  background-color: #f1f3f4;
+  color: #202124;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.top-nav{
+  position:absolute;
+  top:20px;
+  right:30px;
+
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.top-nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav-icon {
+  border: none;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.profile-button {
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background-color: #4285f4;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+.shortcut-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.shortcut-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #303136;
+  color: white;
+  font-size: 28px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.shortcut p {
+  color: white;
+  font-size: 13px;
+}
