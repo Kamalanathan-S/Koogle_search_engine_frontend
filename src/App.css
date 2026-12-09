@@ -147,3 +147,33 @@
   color: white;
   font-size: 13px;
 }
+
+.result-item {
+  text-align: left;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 12px;
+}
+.result-title {
+  color: #8ab4f8;
+  font-size: 20px;
+  margin-bottom: 5px;
+  cursor: pointer;
+  text-decoration:none;
+}
+.result-url {
+  color: #bdc1c6;
+  font-size: 13px;
+  margin: 0;
+}
+.result-description {
+  color: #dadce0;
+  font-size: 14px;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.result-item:hover {
+  background-color: #202124;
+  border-radius: 10px;
+}
