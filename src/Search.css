@@ -1,0 +1,190 @@
+
+/* Search page */
+.search-page {
+  min-height: 100vh;
+  width: 100%;
+  color: white;
+  background: #16171c;
+  font-family: Arial, sans-serif;
+}
+
+/* Top header */
+.results-header {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  padding: 18px 28px;
+}
+
+/* KOOGLE logo */
+.results-logo {
+  font-size: 32px;
+  margin: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Search form */
+.results-search-form {
+  display: flex;
+  align-items: center;
+  width: 600px;
+  max-width: 55%;
+  height: 46px;
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 1px solid #5f6368;
+}
+
+.results-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  padding: 0 20px;
+  font-size: 16px;
+  color: #202124;
+  background: transparent;
+}
+
+.results-search-button {
+  height: 100%;
+  width: 55px;
+  border: none;
+  background: transparent;
+  color: #4285f4;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.results-search-button span {
+  font-size: 25px;
+}
+
+/* Apps and Account */
+.results-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: auto;
+}
+
+/* Search categories */
+.results-categories {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 12px 0 12px 190px;
+  border-bottom: 1px solid #3c4043;
+}
+
+.category-item {
+  background: none;
+  border: none;
+  color: #bdc1c6;
+  font-size: 14px;
+  padding: 10px 4px;
+  cursor: pointer;
+}
+
+.category-item:hover {
+  color: white;
+}
+
+.category-item.active {
+  color: #8ab4f8;
+  border-bottom: 3px solid #8ab4f8;
+}
+
+/* Results section */
+.results-content {
+  width: 650px;
+  max-width: calc(100% - 40px);
+  margin: 25px 0 0 190px;
+}
+
+/* Search query heading */
+.results-query {
+  font-size: 14px;
+  color: #bdc1c6;
+  margin-bottom: 28px;
+}
+
+/* Individual result */
+.search-page .result-item {
+  margin-bottom: 30px;
+  padding: 0;
+  text-align: left;
+  background: transparent;
+}
+
+/* Result URL */
+.search-page .result-url {
+  font-size: 13px;
+  color: #bdc1c6;
+  margin: 0 0 6px;
+}
+
+/* Result title */
+.search-page .result-title {
+  font-size: 20px;
+  font-weight: normal;
+  margin: 0 0 7px;
+}
+
+.search-page .result-title a {
+  color: #8ab4f8;
+  text-decoration: none;
+}
+
+.search-page .result-title a:hover {
+  text-decoration: underline;
+}
+
+/* Result description */
+.search-page .result-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #bdc1c6;
+  margin: 0;
+}
+
+/* No results */
+.no-results {
+  color: #bdc1c6;
+  font-size: 15px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .results-header {
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .results-search-form {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .results-nav {
+    margin-left: auto;
+  }
+
+  .results-categories {
+    padding-left: 15px;
+    gap: 20px;
+  }
+
+  .results-content {
+    margin: 25px 15px;
+    width: auto;
+    max-width: none;
+  }
+}
