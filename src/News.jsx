@@ -6,235 +6,132 @@ import AppsMenu from './components/AppsMenu'
 import AccountMenu from './components/AccountMenu'
 
 const categories = [
-  'Home',
-  'For you',
-  'Following',
-  'News Showcase',
-  'India',
-  'World',
-  'Local',
-  'Business',
-  'Technology',
-  'Entertainment',
-  'Sports',
-  'Science',
-  'Health'
+  'Home', 'For you', 'Following', 'News Showcase', 'India',
+  'World', 'Local', 'Business', 'Technology', 'Entertainment',
+  'Sports', 'Science', 'Health'
 ]
 
 const relatedStories = [
-  {
-    category: 'India',
-    source: 'KOOGLE India',
-    title: 'Latest developments and important updates from India',
-    time: '45 minutes ago'
-  },
-  {
-    category: 'World',
-    source: 'KOOGLE World',
-    title: 'Major international news and global developments',
-    time: '1 hour ago'
-  },
-  {
-    category: 'Technology',
-    source: 'KOOGLE Technology',
-    title: 'New developments in Artificial Intelligence',
-    time: '2 hours ago'
-  },
-  {
-    category: 'Business',
-    source: 'KOOGLE Business',
-    title: 'Latest business and economic developments',
-    time: '3 hours ago'
-  },
-  {
-    category: 'Science',
-    source: 'KOOGLE Science',
-    title: 'Discoveries and developments in science',
-    time: '4 hours ago'
-  },
-  {
-    category: 'Sports',
-    source: 'KOOGLE Sports',
-    title: 'Latest cricket news and match updates',
-    time: '2 hours ago'
-  },
-  {
-    category: 'Entertainment',
-    source: 'KOOGLE Entertainment',
-    title: 'Latest movies and entertainment updates',
-    time: '3 hours ago'
-  },
-  {
-    category: 'Local',
-    source: 'KOOGLE Local',
-    title: 'Latest updates from your local area',
-    time: '5 hours ago'
-  },
-  {
-    category: 'Health',
-    source: 'KOOGLE Health',
-    title: 'Latest health and wellness developments',
-    time: '6 hours ago'
-  }
+  { category: 'India', source: 'KOOGLE India', title: 'Latest developments and important updates from India', time: '45 minutes ago' },
+  { category: 'World', source: 'KOOGLE World', title: 'Major international news and global developments', time: '1 hour ago' },
+  { category: 'Technology', source: 'KOOGLE Technology', title: 'New developments in Artificial Intelligence', time: '2 hours ago' },
+  { category: 'Business', source: 'KOOGLE Business', title: 'Latest business and economic developments', time: '3 hours ago' },
+  { category: 'Science', source: 'KOOGLE Science', title: 'Discoveries and developments in science', time: '4 hours ago' },
+  { category: 'Sports', source: 'KOOGLE Sports', title: 'Latest cricket news and match updates', time: '2 hours ago' },
+  { category: 'Entertainment', source: 'KOOGLE Entertainment', title: 'Latest movies and entertainment updates', time: '3 hours ago' },
+  { category: 'Local', source: 'KOOGLE Local', title: 'Latest updates from your local area', time: '5 hours ago' },
+  { category: 'Health', source: 'KOOGLE Health', title: 'Latest health and wellness developments', time: '6 hours ago' }
 ]
 
 const extraStories = [
-  {
-    category: 'Business',
-    source: 'KOOGLE Business',
-    title: 'Latest business and economic developments',
-    time: '3 hours ago'
-  },
-  {
-    category: 'Science',
-    source: 'KOOGLE Science',
-    title: 'Discoveries and developments in science',
-    time: '4 hours ago'
-  }
+  { category: 'Business', source: 'KOOGLE Business', title: 'Latest business and economic developments', time: '3 hours ago' },
+  { category: 'Science', source: 'KOOGLE Science', title: 'Discoveries and developments in science', time: '4 hours ago' }
 ]
 
 const localNews = [
-  {
-    category: 'Local',
-    source: 'KOOGLE Local',
-    title: 'Latest updates from your local area',
-    time: '5 hours ago'
-  },
-  {
-    category: 'Local',
-    source: 'KOOGLE Tamil Nadu',
-    title: 'Important news and developments across Tamil Nadu',
-    time: 'Yesterday'
-  }
+  { category: 'Local', source: 'KOOGLE Local', title: 'Latest updates from your local area', time: '5 hours ago' },
+  { category: 'Local', source: 'KOOGLE Tamil Nadu', title: 'Important news and developments across Tamil Nadu', time: 'Yesterday' }
 ]
 
 const picksForYou = [
-  {
-    category: 'Sports',
-    source: 'KOOGLE Sports',
-    title: 'Latest cricket news and match updates',
-    time: '2 hours ago'
-  },
-  {
-    category: 'Entertainment',
-    source: 'KOOGLE Entertainment',
-    title: 'Latest movies and entertainment updates',
-    time: '3 hours ago'
-  },
-  {
-    category: 'Technology',
-    source: 'KOOGLE Technology',
-    title: 'New developments in Artificial Intelligence',
-    time: '2 hours ago'
-  },
-  {
-    category: 'Science',
-    source: 'KOOGLE Science',
-    title: 'Discoveries and developments in science',
-    time: '4 hours ago'
-  }
+  { category: 'Sports', source: 'KOOGLE Sports', title: 'Latest cricket news and match updates', time: '2 hours ago' },
+  { category: 'Entertainment', source: 'KOOGLE Entertainment', title: 'Latest movies and entertainment updates', time: '3 hours ago' },
+  { category: 'Technology', source: 'KOOGLE Technology', title: 'New developments in Artificial Intelligence', time: '2 hours ago' },
+  { category: 'Science', source: 'KOOGLE Science', title: 'Discoveries and developments in science', time: '4 hours ago' }
 ]
+
 const followingStories = [
-  {
-    category: 'Technology',
-    source: 'KOOGLE Technology',
-    title: 'Latest technology and AI developments',
-    time: '1 hour ago'
-  },
-  {
-    category: 'Business',
-    source: 'KOOGLE Business',
-    title: 'Business and market updates',
-    time: '2 hours ago'
-  },
-  {
-    category: 'Sports',
-    source: 'KOOGLE Sports',
-    title: 'Latest cricket and sports updates',
-    time: '3 hours ago'
-  }
+  { category: 'Technology', source: 'KOOGLE Technology', title: 'Latest technology and AI developments', time: '1 hour ago' },
+  { category: 'Business', source: 'KOOGLE Business', title: 'Business and market updates', time: '2 hours ago' },
+  { category: 'Sports', source: 'KOOGLE Sports', title: 'Latest cricket and sports updates', time: '3 hours ago' }
 ]
+
 const showcaseStories = [
-  {
-    category: 'News Showcase',
-    source: 'KOOGLE News Showcase',
-    title: 'Explore trusted journalism and important stories',
-    time: '1 hour ago'
-  },
-  {
-    category: 'News Showcase',
-    source: 'KOOGLE News Showcase',
-    title: 'In-depth reporting on technology and innovation',
-    time: '2 hours ago'
-  },
-  {
-    category: 'News Showcase',
-    source: 'KOOGLE News Showcase',
-    title: 'Discover perspectives on global developments',
-    time: '3 hours ago'
-  }
+  { category: 'News Showcase', source: 'KOOGLE News Showcase', title: 'Explore trusted journalism and important stories', time: '1 hour ago' },
+  { category: 'News Showcase', source: 'KOOGLE News Showcase', title: 'In-depth reporting on technology and innovation', time: '2 hours ago' },
+  { category: 'News Showcase', source: 'KOOGLE News Showcase', title: 'Discover perspectives on global developments', time: '3 hours ago' }
 ]
+
 const mainStories = {
-  Home: {
-    source: 'KOOGLE News',
-    title: 'Latest important news and developments from around the world'
-  },
-  India: {
-    source: 'KOOGLE India',
-    title: 'Latest developments and important updates from India'
-  },
-  World: {
-    source: 'KOOGLE World',
-    title: 'Major international news and global developments'
-  },
-  Local: {
-    source: 'KOOGLE Local',
-    title: 'Latest updates from your local area'
-  },
-  Business: {
-    source: 'KOOGLE Business',
-    title: 'Latest business and economic developments'
-  },
-  Technology: {
-    source: 'KOOGLE Technology',
-    title: 'New developments in Artificial Intelligence'
-  },
-  Entertainment: {
-    source: 'KOOGLE Entertainment',
-    title: 'Latest movies and entertainment updates'
-  },
-  Sports: {
-    source: 'KOOGLE Sports',
-    title: 'Latest cricket news and match updates'
-  },
-  Science: {
-    source: 'KOOGLE Science',
-    title: 'Discoveries and developments in science'
-  },
-  Health: {
-    source: 'KOOGLE Health',
-    title: 'Latest health and wellness developments'
+  Home: { source: 'KOOGLE News', title: 'Latest important news and developments from around the world' },
+  India: { source: 'KOOGLE India', title: 'Latest developments and important updates from India' },
+  World: { source: 'KOOGLE World', title: 'Major international news and global developments' },
+  Local: { source: 'KOOGLE Local', title: 'Latest updates from your local area' },
+  Business: { source: 'KOOGLE Business', title: 'Latest business and economic developments' },
+  Technology: { source: 'KOOGLE Technology', title: 'New developments in Artificial Intelligence' },
+  Entertainment: { source: 'KOOGLE Entertainment', title: 'Latest movies and entertainment updates' },
+  Sports: { source: 'KOOGLE Sports', title: 'Latest cricket news and match updates' },
+  Science: { source: 'KOOGLE Science', title: 'Discoveries and developments in science' },
+  Health: { source: 'KOOGLE Health', title: 'Latest health and wellness developments' }
+}
+
+// Convert labels such as "2 hours ago" into milliseconds.
+function getStoryAge(timeLabel = '') {
+  const time = timeLabel.toLowerCase().trim()
+
+  if (time.includes('just now')) return 0
+  if (time.includes('yesterday')) return 24 * 60 * 60 * 1000
+
+  const match = time.match(/(\d+)\s*(minute|hour|day|week|month|year)/)
+
+  if (!match) return null
+
+  const amount = Number(match[1])
+  const unit = match[2]
+
+  const unitInMs = {
+    minute: 60 * 1000,
+    hour: 60 * 60 * 1000,
+    day: 24 * 60 * 60 * 1000,
+    week: 7 * 24 * 60 * 60 * 1000,
+    month: 30 * 24 * 60 * 60 * 1000,
+    year: 365 * 24 * 60 * 60 * 1000
   }
+
+  return amount * unitInMs[unit]
+}
+
+function matchesDateFilter(timeLabel, selectedDate) {
+  if (selectedDate === 'Any time') return true
+
+  const age = getStoryAge(timeLabel)
+  if (age === null) return false
+
+  const limits = {
+    'Past hour': 60 * 60 * 1000,
+    'Past 24 hours': 24 * 60 * 60 * 1000,
+    'Past week': 7 * 24 * 60 * 60 * 1000,
+    'Past month': 30 * 24 * 60 * 60 * 1000,
+    'Past year': 365 * 24 * 60 * 60 * 1000
+  }
+
+  return age <= limits[selectedDate]
 }
 
 function News() {
   const navigate = useNavigate()
 
-  // Help menu state
   const [showHelpMenu, setShowHelpMenu] = useState(false)
   const helpMenuRef = useRef(null)
 
-  // Settings menu state
   const [showSettingsMenu, setShowSettingsMenu] = useState(false)
   const settingsMenuRef = useRef(null)
 
-  // Toast notification state
   const [toastMessage, setToastMessage] = useState('')
 
-  // Category navigation
-  const [activeCategory, setActiveCategory] = useState('Home')
+  // Read the previously selected category when the page first loads.
+  const [activeCategory, setActiveCategory] = useState(() => {
+    try {
+      const savedCategory = localStorage.getItem('koogleNewsCategory')
+      return categories.includes(savedCategory) ? savedCategory : 'Home'
+    } catch {
+      return 'Home'
+    }
+  })
 
-  // Expandable sections
+  const [isLoading, setIsLoading] = useState(false)
+  const loadingTimerRef = useRef(null)
+
   const [expandedSections, setExpandedSections] = useState({
     topStories: true,
     localNews: true,
@@ -242,87 +139,13 @@ function News() {
     moreHeadlines: false
   })
 
-  // Search states
   const [searchText, setSearchText] = useState('')
   const [searchSubmitted, setSearchSubmitted] = useState(false)
   const [showSearchOptions, setShowSearchOptions] = useState(false)
-
   const searchWrapperRef = useRef(null)
 
-  // Close search dropdown when clicking outside
-  useEffect(() => {
-    function handleClickOutside(event) {
-      if (
-        searchWrapperRef.current &&
-        !searchWrapperRef.current.contains(event.target)
-      ) {
-        setShowSearchOptions(false)
-      }
-    }
-
-    document.addEventListener('mousedown', handleClickOutside)
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [])
-
-  // Close Help menu when clicking outside
-  useEffect(() => {
-    function handleHelpClickOutside(event) {
-      if (
-        helpMenuRef.current &&
-        !helpMenuRef.current.contains(event.target)
-      ) {
-        setShowHelpMenu(false)
-      }
-    }
-
-    document.addEventListener('mousedown', handleHelpClickOutside)
-
-    return () => {
-      document.removeEventListener('mousedown', handleHelpClickOutside)
-    }
-  }, [])
-
-  // Close Settings menu when clicking outside
-  useEffect(() => {
-    function handleSettingsClickOutside(event) {
-      if (
-        settingsMenuRef.current &&
-        !settingsMenuRef.current.contains(event.target)
-      ) {
-        setShowSettingsMenu(false)
-      }
-    }
-
-    document.addEventListener('mousedown', handleSettingsClickOutside)
-
-    return () => {
-      document.removeEventListener('mousedown', handleSettingsClickOutside)
-    }
-  }, [])
-
-  // Automatically hide toast after 3 seconds
-  useEffect(() => {
-    if (!toastMessage) return
-
-    const timer = setTimeout(() => {
-      setToastMessage('')
-    }, 3000)
-
-    return () => clearTimeout(timer)
-  }, [toastMessage])
-
-  // Show toast notification
-  function showToast(message) {
-    setToastMessage(message)
-  }
-
-  // Weather forecast state
   const [showWeatherForecast, setShowWeatherForecast] = useState(false)
 
-  // Advanced search filters
   const [searchFilters, setSearchFilters] = useState({
     exactPhrase: '',
     hasWords: '',
@@ -331,7 +154,59 @@ function News() {
     date: 'Any time'
   })
 
-  // Open an article page
+  // Save the selected category whenever it changes.
+  useEffect(() => {
+    try {
+      localStorage.setItem('koogleNewsCategory', activeCategory)
+    } catch {
+      // The page can still work if browser storage is unavailable.
+    }
+  }, [activeCategory])
+
+  // Clear a pending loading timer if the page is closed.
+  useEffect(() => {
+    return () => {
+      if (loadingTimerRef.current) {
+        clearTimeout(loadingTimerRef.current)
+      }
+    }
+  }, [])
+
+  // Close dropdowns when the user clicks outside them.
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (searchWrapperRef.current && !searchWrapperRef.current.contains(event.target)) {
+        setShowSearchOptions(false)
+      }
+
+      if (helpMenuRef.current && !helpMenuRef.current.contains(event.target)) {
+        setShowHelpMenu(false)
+      }
+
+      if (settingsMenuRef.current && !settingsMenuRef.current.contains(event.target)) {
+        setShowSettingsMenu(false)
+      }
+    }
+
+    document.addEventListener('mousedown', handleOutsideClick)
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick)
+    }
+  }, [])
+
+  // Automatically hide toast notifications.
+  useEffect(() => {
+    if (!toastMessage) return
+
+    const timer = setTimeout(() => setToastMessage(''), 3000)
+    return () => clearTimeout(timer)
+  }, [toastMessage])
+
+  function showToast(message) {
+    setToastMessage(message)
+  }
+
   function openArticle(article) {
     navigate('/article', {
       state: {
@@ -343,7 +218,6 @@ function News() {
     })
   }
 
-  // Update advanced search filters
   function updateSearchFilter(name, value) {
     setSearchFilters((previous) => ({
       ...previous,
@@ -351,7 +225,6 @@ function News() {
     }))
   }
 
-  // Clear advanced search filters
   function clearSearchFilters() {
     setSearchFilters({
       exactPhrase: '',
@@ -362,21 +235,48 @@ function News() {
     })
   }
 
-  // Submit search
-  function handleSearch() {
-    setSearchSubmitted(true)
-    setShowSearchOptions(false)
+  function startLoading(callback) {
+    if (loadingTimerRef.current) {
+      clearTimeout(loadingTimerRef.current)
+    }
+
+    setIsLoading(true)
+
+    loadingTimerRef.current = setTimeout(() => {
+      callback()
+      setIsLoading(false)
+      loadingTimerRef.current = null
+    }, 600)
   }
 
-  // Reset search and return to news
+  function handleSearch() {
+    setShowSearchOptions(false)
+    setSearchSubmitted(true)
+    startLoading(() => {})
+  }
+
   function clearSearch() {
     setSearchText('')
     clearSearchFilters()
     setSearchSubmitted(false)
     setActiveCategory('Home')
+    setExpandedSections((previous) => ({
+      ...previous,
+      topStories: true
+    }))
   }
 
-  // Expand or collapse sections
+  function selectCategory(category) {
+    if (category === activeCategory && !searchSubmitted) return
+
+    setSearchSubmitted(false)
+    setShowSearchOptions(false)
+
+    startLoading(() => {
+      setActiveCategory(category)
+    })
+  }
+
   function toggleSection(section) {
     setExpandedSections((previous) => ({
       ...previous,
@@ -384,48 +284,39 @@ function News() {
     }))
   }
 
-  // Collect all available sample news stories
+  // Combine the sample stories and remove duplicates.
   const allNewsStories = [
-  ...relatedStories,
-  ...extraStories,
-  ...localNews,
-  ...picksForYou,
-  ...followingStories,
-  ...showcaseStories,
-  ...Object.entries(mainStories).map(([category, story]) => ({
-    ...story,
-    category,
-    time: '3 hours ago'
-  }))
-]
+    ...relatedStories,
+    ...extraStories,
+    ...localNews,
+    ...picksForYou,
+    ...followingStories,
+    ...showcaseStories,
+    ...Object.entries(mainStories).map(([category, story]) => ({
+      ...story,
+      category,
+      time: '3 hours ago'
+    }))
+  ]
 
-  // Remove duplicate stories
   const uniqueNewsStories = allNewsStories.filter(
     (story, index, stories) =>
       index === stories.findIndex(
-        (item) =>
-          item.title === story.title &&
-          item.source === story.source
+        (item) => item.title === story.title && item.source === story.source
       )
   )
 
-  // Apply search text and advanced filters
+  // Apply the search text and all advanced filters.
   const searchResults = uniqueNewsStories.filter((story) => {
     const searchableText =
       `${story.title} ${story.source} ${story.category || ''}`.toLowerCase()
 
     const query = searchText.trim().toLowerCase()
 
-    if (query && !searchableText.includes(query)) {
-      return false
-    }
+    if (query && !searchableText.includes(query)) return false
 
-    const exactPhrase =
-      searchFilters.exactPhrase.trim().toLowerCase()
-
-    if (exactPhrase && !searchableText.includes(exactPhrase)) {
-      return false
-    }
+    const exactPhrase = searchFilters.exactPhrase.trim().toLowerCase()
+    if (exactPhrase && !searchableText.includes(exactPhrase)) return false
 
     const requiredWords = searchFilters.hasWords
       .trim()
@@ -433,11 +324,7 @@ function News() {
       .split(/\s+/)
       .filter(Boolean)
 
-    if (
-      !requiredWords.every((word) =>
-        searchableText.includes(word)
-      )
-    ) {
+    if (!requiredWords.every((word) => searchableText.includes(word))) {
       return false
     }
 
@@ -447,68 +334,34 @@ function News() {
       .split(/\s+/)
       .filter(Boolean)
 
-    if (
-      excludedWords.some((word) =>
-        searchableText.includes(word)
-      )
-    ) {
+    if (excludedWords.some((word) => searchableText.includes(word))) {
       return false
     }
 
     const website = searchFilters.website.trim().toLowerCase()
-
-    if (
-      website &&
-      !story.source.toLowerCase().includes(website)
-    ) {
+    if (website && !story.source.toLowerCase().includes(website)) {
       return false
     }
 
-    const time = story.time.toLowerCase()
-
-    if (
-      searchFilters.date === 'Past hour' &&
-      !time.includes('minute')
-    ) {
-      return false
-    }
-
-    if (
-      searchFilters.date === 'Past 24 hours' &&
-      !time.includes('minute') &&
-      !time.includes('hour')
-    ) {
-      return false
-    }
-
-    if (
-      searchFilters.date === 'Past week' &&
-      !time.includes('minute') &&
-      !time.includes('hour') &&
-      !time.includes('yesterday')
-    ) {
+    if (!matchesDateFilter(story.time, searchFilters.date)) {
       return false
     }
 
     return true
   })
 
-  // Category-based stories
   const filteredStories =
-  activeCategory === 'For you'
-    ? picksForYou
-    : activeCategory === 'Following'
-      ? followingStories
-      : activeCategory === 'News Showcase'
-        ? showcaseStories
-        : activeCategory === 'Home'
-          ? relatedStories
-          : relatedStories.filter(
-              (story) => story.category === activeCategory
-            )
+    activeCategory === 'For you'
+      ? picksForYou
+      : activeCategory === 'Following'
+        ? followingStories
+        : activeCategory === 'News Showcase'
+          ? showcaseStories
+          : activeCategory === 'Home'
+            ? relatedStories
+            : relatedStories.filter((story) => story.category === activeCategory)
 
-  const mainStory =
-    mainStories[activeCategory] || mainStories.Home
+  const mainStory = mainStories[activeCategory] || mainStories.Home
 
   const filteredLocalNews =
     activeCategory === 'Home' || activeCategory === 'Local'
@@ -516,27 +369,19 @@ function News() {
       : []
 
   const filteredPicks =
-  activeCategory === 'Following'
-    ? followingStories
-    : activeCategory === 'News Showcase'
-      ? showcaseStories
-      : activeCategory === 'Home' ||
-        activeCategory === 'For you'
-        ? picksForYou
-        : picksForYou.filter(
-            (story) => story.category === activeCategory
-          )
+    activeCategory === 'Following'
+      ? followingStories
+      : activeCategory === 'News Showcase'
+        ? showcaseStories
+        : activeCategory === 'Home' || activeCategory === 'For you'
+          ? picksForYou
+          : picksForYou.filter((story) => story.category === activeCategory)
 
-  const displayedStories = searchSubmitted
-    ? searchResults
-    : filteredStories
+  const displayedStories = searchSubmitted ? searchResults : filteredStories
 
   return (
     <div className="news-page">
-
-      {/* Header */}
       <header className="news-header">
-
         <div className="news-logo">
           <span className="logo-k">K</span>
           <span className="logo-o1">O</span>
@@ -547,24 +392,17 @@ function News() {
           <span className="news-logo-text">News</span>
         </div>
 
-        {/* Search bar and advanced search */}
         <div className="news-search-wrapper" ref={searchWrapperRef}>
-
           <div className="news-search">
-
-            <span className="material-symbols-outlined">
-              search
-            </span>
+            <span className="material-symbols-outlined">search</span>
 
             <input
               type="text"
               placeholder="Search for topics, locations & sources"
               value={searchText}
-              onChange={(e) => setSearchText(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  handleSearch()
-                }
+              onChange={(event) => setSearchText(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') handleSearch()
               }}
             />
 
@@ -572,34 +410,23 @@ function News() {
               type="button"
               aria-label="Advanced search options"
               aria-expanded={showSearchOptions}
-              onClick={() =>
-                setShowSearchOptions(!showSearchOptions)
-              }
+              onClick={() => setShowSearchOptions((previous) => !previous)}
             >
               <span className="material-symbols-outlined">
-                {showSearchOptions
-                  ? 'arrow_drop_up'
-                  : 'arrow_drop_down'}
+                {showSearchOptions ? 'arrow_drop_up' : 'arrow_drop_down'}
               </span>
             </button>
-
           </div>
 
           {showSearchOptions && (
-
             <div className="advanced-search-panel">
-
-              <p className="advanced-search-title">
-                Narrow your search results
-              </p>
+              <p className="advanced-search-title">Narrow your search results</p>
 
               <div className="advanced-search-field">
                 <label>Exact phrase</label>
                 <input
                   value={searchFilters.exactPhrase}
-                  onChange={(e) =>
-                    updateSearchFilter('exactPhrase', e.target.value)
-                  }
+                  onChange={(event) => updateSearchFilter('exactPhrase', event.target.value)}
                 />
               </div>
 
@@ -607,9 +434,7 @@ function News() {
                 <label>Has words</label>
                 <input
                   value={searchFilters.hasWords}
-                  onChange={(e) =>
-                    updateSearchFilter('hasWords', e.target.value)
-                  }
+                  onChange={(event) => updateSearchFilter('hasWords', event.target.value)}
                 />
               </div>
 
@@ -617,9 +442,7 @@ function News() {
                 <label>Exclude words</label>
                 <input
                   value={searchFilters.excludeWords}
-                  onChange={(e) =>
-                    updateSearchFilter('excludeWords', e.target.value)
-                  }
+                  onChange={(event) => updateSearchFilter('excludeWords', event.target.value)}
                 />
               </div>
 
@@ -627,20 +450,15 @@ function News() {
                 <label>Website</label>
                 <input
                   value={searchFilters.website}
-                  onChange={(e) =>
-                    updateSearchFilter('website', e.target.value)
-                  }
+                  onChange={(event) => updateSearchFilter('website', event.target.value)}
                 />
               </div>
 
               <div className="advanced-search-field">
                 <label>Date</label>
-
                 <select
                   value={searchFilters.date}
-                  onChange={(e) =>
-                    updateSearchFilter('date', e.target.value)
-                  }
+                  onChange={(event) => updateSearchFilter('date', event.target.value)}
                 >
                   <option>Any time</option>
                   <option>Past hour</option>
@@ -652,14 +470,7 @@ function News() {
               </div>
 
               <div className="advanced-search-actions">
-
-                <button
-                  type="button"
-                  onClick={clearSearchFilters}
-                >
-                  Clear
-                </button>
-
+                <button type="button" onClick={clearSearchFilters}>Clear</button>
                 <button
                   type="button"
                   className="advanced-search-submit"
@@ -667,39 +478,28 @@ function News() {
                 >
                   Search
                 </button>
-
               </div>
-
             </div>
-
           )}
-
         </div>
 
-        {/* Header icons */}
         <div className="news-header-right">
-
-          {/* Help menu */}
           <div className="news-help-wrapper" ref={helpMenuRef}>
-
             <button
               type="button"
               className="news-icon-button"
               aria-label="Help"
               aria-expanded={showHelpMenu}
               onClick={() => {
-                setShowHelpMenu(!showHelpMenu)
+                setShowHelpMenu((previous) => !previous)
                 setShowSettingsMenu(false)
               }}
             >
-              <span className="material-symbols-outlined">
-                help_outline
-              </span>
+              <span className="material-symbols-outlined">help_outline</span>
             </button>
 
             {showHelpMenu && (
               <div className="news-help-menu">
-
                 <button onClick={() => {
                   setShowHelpMenu(false)
                   showToast('Welcome to KOOGLE News!')
@@ -723,33 +523,26 @@ function News() {
                   <span className="material-symbols-outlined">feedback</span>
                   Send feedback
                 </button>
-
               </div>
             )}
-
           </div>
 
-          {/* Settings menu */}
           <div className="news-settings-wrapper" ref={settingsMenuRef}>
-
             <button
               type="button"
               className="news-icon-button"
               aria-label="Settings"
               aria-expanded={showSettingsMenu}
               onClick={() => {
-                setShowSettingsMenu(!showSettingsMenu)
+                setShowSettingsMenu((previous) => !previous)
                 setShowHelpMenu(false)
               }}
             >
-              <span className="material-symbols-outlined">
-                settings
-              </span>
+              <span className="material-symbols-outlined">settings</span>
             </button>
 
             {showSettingsMenu && (
               <div className="news-settings-menu">
-
                 <button onClick={() => {
                   setShowSettingsMenu(false)
                   showToast('Language settings will be available later.')
@@ -781,130 +574,67 @@ function News() {
                   <span className="material-symbols-outlined">tune</span>
                   News preferences
                 </button>
-
               </div>
             )}
-
           </div>
 
           <AppsMenu />
           <AccountMenu />
-
         </div>
-
       </header>
 
-      {/* Category navigation */}
       <nav className="news-categories">
-
         {categories.map((category) => (
           <button
             type="button"
-            className={
-              activeCategory === category ? 'active' : ''
-            }
             key={category}
-            onClick={() => {
-              setActiveCategory(category)
-              setSearchSubmitted(false)
-            }}
+            className={activeCategory === category ? 'active' : ''}
+            onClick={() => selectCategory(category)}
           >
             {category}
           </button>
         ))}
-
       </nav>
 
-      {/* Main dashboard */}
       <main className="news-content">
-
-        {/* Briefing header */}
         <div className="news-briefing-header">
-
           <div>
             <h1>Your briefing</h1>
             <p>Monday, 14 December</p>
           </div>
 
-          {/* Weather card */}
-          <div
-            className={`weather-card ${
-              showWeatherForecast ? 'weather-expanded' : ''
-            }`}
-          >
-
+          <div className={`weather-card ${showWeatherForecast ? 'weather-expanded' : ''}`}>
             <div className="weather-main">
-
               <button
                 type="button"
                 className="weather-arrow"
                 aria-label="Toggle weather forecast"
                 aria-expanded={showWeatherForecast}
-                onClick={() =>
-                  setShowWeatherForecast(!showWeatherForecast)
-                }
+                onClick={() => setShowWeatherForecast((previous) => !previous)}
               >
                 <span className="material-symbols-outlined">
-                  {showWeatherForecast
-                    ? 'chevron_left'
-                    : 'chevron_right'}
+                  {showWeatherForecast ? 'chevron_left' : 'chevron_right'}
                 </span>
               </button>
 
-              {/* Weather forecast */}
               {showWeatherForecast && (
-
                 <div className="weather-forecast">
-
-                  <div>
-                    <p>Today</p>
-                    <span className="material-symbols-outlined forecast-icon">
-                      partly_cloudy_day
-                    </span>
-                    <p>33° 23°</p>
-                  </div>
-
-                  <div>
-                    <p>Tue</p>
-                    <span className="material-symbols-outlined forecast-icon">
-                      partly_cloudy_day
-                    </span>
-                    <p>33° 24°</p>
-                  </div>
-
-                  <div>
-                    <p>Wed</p>
-                    <span className="material-symbols-outlined forecast-icon">
-                      partly_cloudy_day
-                    </span>
-                    <p>32° 23°</p>
-                  </div>
-
-                  <div>
-                    <p>Thu</p>
-                    <span className="material-symbols-outlined forecast-icon">
-                      partly_cloudy_day
-                    </span>
-                    <p>32° 22°</p>
-                  </div>
-
+                  {['Today', 'Tue', 'Wed', 'Thu'].map((day, index) => (
+                    <div key={day}>
+                      <p>{day}</p>
+                      <span className="material-symbols-outlined forecast-icon">
+                        partly_cloudy_day
+                      </span>
+                      <p>{['33° 23°', '33° 24°', '32° 23°', '32° 22°'][index]}</p>
+                    </div>
+                  ))}
                 </div>
-
               )}
 
-              {/* Current weather */}
               <div className="weather-current">
-
                 <div className="weather-animation">
-
-                  <span className="material-symbols-outlined weather-sun">
-                    sunny
-                  </span>
-
-                  <span className="material-symbols-outlined weather-cloud">
-                    cloud
-                  </span>
-
+                  <span className="material-symbols-outlined weather-sun">sunny</span>
+                  <span className="material-symbols-outlined weather-cloud">cloud</span>
                 </div>
 
                 <div>
@@ -912,332 +642,219 @@ function News() {
                   <h2>33°C</h2>
                   <span>Weather preview</span>
                 </div>
-
               </div>
-
             </div>
-
           </div>
-
         </div>
 
-        {/* News dashboard */}
-        <div className="news-dashboard">
+        {isLoading ? (
+          <div className="news-loading">
+            <div className="news-spinner"></div>
+            <p>Finding the latest stories...</p>
+          </div>
+        ) : (
+          <div className="news-dashboard">
+            <section className="top-stories-section">
+              <button
+                type="button"
+                className="section-heading top-heading"
+                onClick={() => toggleSection('topStories')}
+                aria-expanded={expandedSections.topStories}
+              >
+                {searchSubmitted
+                  ? 'Search results'
+                  : activeCategory === 'Home'
+                    ? 'Top stories'
+                    : `Latest in ${activeCategory}`}
 
-          {/* Top stories */}
-          <section className="top-stories-section">
+                <span className="material-symbols-outlined">
+                  {expandedSections.topStories ? 'expand_less' : 'chevron_right'}
+                </span>
+              </button>
 
-            <button
-              type="button"
-              className="section-heading top-heading"
-              onClick={() => toggleSection('topStories')}
-              aria-expanded={expandedSections.topStories}
-            >
-              {searchSubmitted
-                ? 'Search results'
-                : activeCategory === 'Home'
-                  ? 'Top stories'
-                  : `Latest in ${activeCategory}`}
-
-              <span className="material-symbols-outlined">
-                {expandedSections.topStories
-                  ? 'expand_less'
-                  : 'chevron_right'}
-              </span>
-
-            </button>
-
-            {expandedSections.topStories && (
-
-              <>
-
-                <div className="top-stories-content">
-
-                  {/* Main story */}
-                  {!searchSubmitted && (
-
-                    <article
-                      className="main-story"
-                      onClick={() =>
-                        openArticle({
-                          ...mainStory,
-                          time: '3 hours ago',
-                          category: activeCategory
-                        })
-                      }
-                    >
-
-                      <div className="story-image main-story-image">
-                        <span>KOOGLE NEWS</span>
-                      </div>
-
-                      <p className="story-source">
-                        {mainStory.source}
+              {expandedSections.topStories && (
+                <>
+                  {searchSubmitted && (
+                    <div className="search-results-summary">
+                      <p>
+                        {searchResults.length} {searchResults.length === 1 ? 'result' : 'results'} found
                       </p>
-
-                      <h3>{mainStory.title}</h3>
-
-                      <p className="story-time">
-                        3 hours ago
-                      </p>
-
-                    </article>
-
+                      {searchText.trim() && <span>Search: “{searchText.trim()}”</span>}
+                    </div>
                   )}
 
-                  {/* Related stories or search results */}
-                  <div className="related-stories">
-
-                    {displayedStories.length > 0 ? (
-
-                      displayedStories.map((story, index) => (
-
-                        <article
-                          className="related-story"
-                          key={`${story.source}-${story.title}-${index}`}
-                          onClick={() => openArticle(story)}
-                        >
-
-                          <p className="story-source">
-                            {story.source}
-                          </p>
-
-                          <h3>{story.title}</h3>
-
-                          <p className="story-time">
-                            {story.time}
-                          </p>
-
-                        </article>
-
-                      ))
-
-                    ) : (
-
-                      <p className="no-search-results">
-                        No matching news articles found.
+                  {searchSubmitted && searchResults.length === 0 ? (
+                    <div className="no-results-panel">
+                      <span className="material-symbols-outlined">search_off</span>
+                      <h2>No matching news articles</h2>
+                      <p>
+                        Try different keywords, remove some filters, or search
+                        for another topic.
                       </p>
+                      <button type="button" onClick={clearSearch}>
+                        Clear search and return to news
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="top-stories-content">
+                        {!searchSubmitted && (
+                          <article
+                            className="main-story"
+                            onClick={() => openArticle({
+                              ...mainStory,
+                              time: '3 hours ago',
+                              category: activeCategory
+                            })}
+                          >
+                            <div className="story-image main-story-image">
+                              <span>KOOGLE NEWS</span>
+                            </div>
+                            <p className="story-source">{mainStory.source}</p>
+                            <h3>{mainStory.title}</h3>
+                            <p className="story-time">3 hours ago</p>
+                          </article>
+                        )}
 
-                    )}
+                        <div className="related-stories">
+                          {displayedStories.map((story, index) => (
+                            <article
+                              className="related-story"
+                              key={`${story.source}-${story.title}-${index}`}
+                              onClick={() => openArticle(story)}
+                            >
+                              <p className="story-source">{story.source}</p>
+                              <h3>{story.title}</h3>
+                              <p className="story-time">{story.time}</p>
+                            </article>
+                          ))}
+                        </div>
+                      </div>
 
-                  </div>
+                      {!searchSubmitted && expandedSections.moreHeadlines && (
+                        <div className="extra-headlines">
+                          {extraStories.map((story, index) => (
+                            <article
+                              className="related-story"
+                              key={`${story.title}-${index}`}
+                              onClick={() => openArticle(story)}
+                            >
+                              <p className="story-source">{story.source}</p>
+                              <h3>{story.title}</h3>
+                              <p className="story-time">{story.time}</p>
+                            </article>
+                          ))}
+                        </div>
+                      )}
 
-                </div>
+                      {!searchSubmitted && (
+                        <button
+                          type="button"
+                          className="more-headlines"
+                          onClick={() => toggleSection('moreHeadlines')}
+                        >
+                          <span className="material-symbols-outlined">newspaper</span>
+                          {expandedSections.moreHeadlines
+                            ? 'Show fewer headlines'
+                            : 'See more headlines and perspectives'}
+                        </button>
+                      )}
 
-                {/* Extra headlines */}
-                {!searchSubmitted && expandedSections.moreHeadlines && (
+                      {searchSubmitted && (
+                        <button
+                          type="button"
+                          className="more-headlines"
+                          onClick={clearSearch}
+                        >
+                          Clear search and return to news
+                        </button>
+                      )}
+                    </>
+                  )}
+                </>
+              )}
+            </section>
 
-                  <div className="extra-headlines">
-
-                    {extraStories.map((story, index) => (
-
-                      <article
-                        className="related-story"
-                        key={index}
-                        onClick={() => openArticle(story)}
-                      >
-
-                        <p className="story-source">
-                          {story.source}
-                        </p>
-
-                        <h3>{story.title}</h3>
-
-                        <p className="story-time">
-                          {story.time}
-                        </p>
-
-                      </article>
-
-                    ))}
-
-                  </div>
-
-                )}
-
-                {!searchSubmitted && (
-
+            {!searchSubmitted && (
+              <aside className="news-sidebar">
+                <section className="sidebar-section">
                   <button
                     type="button"
-                    className="more-headlines"
-                    onClick={() => toggleSection('moreHeadlines')}
+                    className="section-heading local-heading"
+                    onClick={() => toggleSection('localNews')}
+                    aria-expanded={expandedSections.localNews}
                   >
+                    Local news
+                    <span className="material-symbols-outlined">
+                      {expandedSections.localNews ? 'expand_less' : 'chevron_right'}
+                    </span>
+                  </button>
+
+                  {expandedSections.localNews && filteredLocalNews.map((story, index) => (
+                    <article
+                      className="sidebar-story"
+                      key={`${story.title}-${index}`}
+                      onClick={() => openArticle(story)}
+                    >
+                      <div>
+                        <p className="story-source">{story.source}</p>
+                        <h3>{story.title}</h3>
+                        <p className="story-time">{story.time}</p>
+                      </div>
+                      <div className="small-story-image">
+                        <span className="material-symbols-outlined">article</span>
+                      </div>
+                    </article>
+                  ))}
+                </section>
+
+                <section className="sidebar-section">
+                  <button
+                    type="button"
+                    className="section-heading picks-heading"
+                    onClick={() => toggleSection('picks')}
+                    aria-expanded={expandedSections.picks}
+                  >
+                    {activeCategory === 'Following'
+                      ? 'Following'
+                      : activeCategory === 'News Showcase'
+                        ? 'News Showcase'
+                        : 'Picks for you'}
 
                     <span className="material-symbols-outlined">
-                      newspaper
+                      {expandedSections.picks ? 'expand_less' : 'chevron_right'}
                     </span>
-
-                    {expandedSections.moreHeadlines
-                      ? 'Show fewer headlines'
-                      : 'See more headlines and perspectives'}
-
                   </button>
 
-                )}
-
-                {/* Clear search */}
-                {searchSubmitted && (
-
-                  <button
-                    type="button"
-                    className="more-headlines"
-                    onClick={clearSearch}
-                  >
-                    Clear search and return to news
-                  </button>
-
-                )}
-
-              </>
-
+                  {expandedSections.picks && filteredPicks.map((story, index) => (
+                    <article
+                      className="sidebar-story"
+                      key={`${story.title}-${index}`}
+                      onClick={() => openArticle(story)}
+                    >
+                      <div>
+                        <p className="story-source">{story.source}</p>
+                        <h3>{story.title}</h3>
+                        <p className="story-time">{story.time}</p>
+                      </div>
+                      <div className="small-story-image">
+                        <span className="material-symbols-outlined">article</span>
+                      </div>
+                    </article>
+                  ))}
+                </section>
+              </aside>
             )}
-
-          </section>
-
-          {/* Right sidebar */}
-          {!searchSubmitted && (
-
-            <aside className="news-sidebar">
-
-              {/* Local news */}
-              <section className="sidebar-section">
-
-                <button
-                  type="button"
-                  className="section-heading local-heading"
-                  onClick={() => toggleSection('localNews')}
-                  aria-expanded={expandedSections.localNews}
-                >
-                  Local news
-
-                  <span className="material-symbols-outlined">
-                    {expandedSections.localNews
-                      ? 'expand_less'
-                      : 'chevron_right'}
-                  </span>
-
-                </button>
-
-                {expandedSections.localNews && (
-
-                  filteredLocalNews.map((story, index) => (
-
-                    <article
-                      className="sidebar-story"
-                      key={index}
-                      onClick={() => openArticle(story)}
-                    >
-
-                      <div>
-
-                        <p className="story-source">
-                          {story.source}
-                        </p>
-
-                        <h3>{story.title}</h3>
-
-                        <p className="story-time">
-                          {story.time}
-                        </p>
-
-                      </div>
-
-                      <div className="small-story-image">
-
-                        <span className="material-symbols-outlined">
-                          article
-                        </span>
-
-                      </div>
-
-                    </article>
-
-                  ))
-
-                )}
-
-              </section>
-
-              {/* Picks for you */}
-              <section className="sidebar-section">
-
-                <button
-  type="button"
-  className="section-heading picks-heading"
-  onClick={() => toggleSection('picks')}
-  aria-expanded={expandedSections.picks}
->
-  {activeCategory === 'Following'
-    ? 'Following'
-    : activeCategory === 'News Showcase'
-      ? 'News Showcase'
-      : 'Picks for you'}
-
-  <span className="material-symbols-outlined">
-    {expandedSections.picks
-      ? 'expand_less'
-      : 'chevron_right'}
-  </span>
-</button>
-
-                {expandedSections.picks && (
-
-                  filteredPicks.map((story, index) => (
-
-                    <article
-                      className="sidebar-story"
-                      key={index}
-                      onClick={() => openArticle(story)}
-                    >
-
-                      <div>
-
-                        <p className="story-source">
-                          {story.source}
-                        </p>
-
-                        <h3>{story.title}</h3>
-
-                        <p className="story-time">
-                          {story.time}
-                        </p>
-
-                      </div>
-
-                      <div className="small-story-image">
-
-                        <span className="material-symbols-outlined">
-                          article
-                        </span>
-
-                      </div>
-
-                    </article>
-
-                  ))
-
-                )}
-
-              </section>
-
-            </aside>
-
-          )}
-
-        </div>
-
+          </div>
+        )}
       </main>
 
-      {/* Toast notification */}
       {toastMessage && (
         <div className="news-toast" role="status">
-          <span className="material-symbols-outlined">
-            check_circle
-          </span>
+          <span className="material-symbols-outlined">check_circle</span>
           <p>{toastMessage}</p>
         </div>
       )}
-
     </div>
   )
 }

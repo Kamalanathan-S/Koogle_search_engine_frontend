@@ -1,29 +1,50 @@
 
 import './Article.css'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import AppsMenu from './components/AppsMenu'
 import AccountMenu from './components/AccountMenu'
+
+function getSavedArticles() {
+  try {
+    return JSON.parse(localStorage.getItem('koogleSavedArticles') || '[]')
+  } catch {
+    return []
+  }
+}
 
 function Article() {
   const navigate = useNavigate()
   const location = useLocation()
 
-  // Receive the selected article from the News page
   const article = location.state?.article
+
   const [isSaved, setIsSaved] = useState(() => {
-  const savedArticles = JSON.parse(
-    localStorage.getItem('koogleSavedArticles') || '[]'
-  )
+    if (!article) return false
 
-  return savedArticles.some(
-    (saved) =>
-      saved.title === article?.title &&
-      saved.source === article?.source
-  )
-})
+    const savedArticles = getSavedArticles()
 
-  // If someone opens this page without selecting an article
+    return savedArticles.some(
+      (saved) =>
+        saved.title === article.title &&
+        saved.source === article.source
+    )
+  })
+
+  const [shareMessage, setShareMessage] = useState('')
+
+  // Automatically clear the share notification.
+  useEffect(() => {
+    if (!shareMessage) return
+
+    const timer = setTimeout(() => {
+      setShareMessage('')
+    }, 3000)
+
+    return () => clearTimeout(timer)
+  }, [shareMessage])
+
+  // If someone opens this page without selecting an article.
   if (!article) {
     return (
       <div className="article-page">
@@ -39,57 +60,69 @@ function Article() {
       </div>
     )
   }
+
   function handleSave() {
-  const savedArticles = JSON.parse(
-    localStorage.getItem('koogleSavedArticles') || '[]'
-  )
+    const savedArticles = getSavedArticles()
 
-  if (isSaved) {
-    const updatedArticles = savedArticles.filter(
+    const alreadySaved = savedArticles.some(
       (saved) =>
-        !(
-          saved.title === article.title &&
-          saved.source === article.source
-        )
+        saved.title === article.title &&
+        saved.source === article.source
     )
 
-    localStorage.setItem(
-      'koogleSavedArticles',
-      JSON.stringify(updatedArticles)
-    )
+    if (alreadySaved) {
+      const updatedArticles = savedArticles.filter(
+        (saved) =>
+          !(
+            saved.title === article.title &&
+            saved.source === article.source
+          )
+      )
 
-    setIsSaved(false)
-  } else {
-    savedArticles.push(article)
+      localStorage.setItem(
+        'koogleSavedArticles',
+        JSON.stringify(updatedArticles)
+      )
 
-    localStorage.setItem(
-      'koogleSavedArticles',
-      JSON.stringify(savedArticles)
-    )
-
-    setIsSaved(true)
-  }
-}
-  async function handleShare() {
-  const shareData = {
-    title: article.title,
-    text: article.title,
-    url: window.location.href
-  }
-
-  try {
-    if (navigator.share) {
-      await navigator.share(shareData)
+      setIsSaved(false)
     } else {
-      await navigator.clipboard.writeText(window.location.href)
-      alert('Article link copied!')
-    }
-  } catch (error) {
-    if (error.name !== 'AbortError') {
-      alert('Unable to share this article.')
+      savedArticles.push(article)
+
+      localStorage.setItem(
+        'koogleSavedArticles',
+        JSON.stringify(savedArticles)
+      )
+
+      setIsSaved(true)
     }
   }
-}
+
+  async function handleShare() {
+    const shareData = {
+      title: article.title,
+      text: `${article.title} - ${article.source}`,
+      url: window.location.href
+    }
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData)
+        setShareMessage('Article shared successfully!')
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(
+          `${shareData.text}\n${shareData.url}`
+        )
+
+        setShareMessage('Article link copied to clipboard!')
+      } else {
+        setShareMessage('Sharing is not supported in this browser.')
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        setShareMessage('Unable to share this article. Please try again.')
+      }
+    }
+  }
 
   return (
     <div className="article-page">
@@ -136,26 +169,48 @@ function Article() {
           <p className="article-time">
             {article.time}
           </p>
-          <button
-  type="button"
-  className="article-share-button"
-  onClick={handleShare}
->
-  <span className="material-symbols-outlined">
-    share
-  </span>
-  Share
-</button>
-<button
-  type="button"
-  className={`article-save-button ${isSaved ? 'saved' : ''}`}
-  onClick={handleSave}
->
-  <span className="material-symbols-outlined">
-    {isSaved ? 'bookmark' : 'bookmark_border'}
-  </span>
-  {isSaved ? 'Saved' : 'Save'}
-</button>
+
+          {/* Article actions */}
+          <div className="article-actions">
+
+            <button
+              type="button"
+              className="article-share-button"
+              onClick={handleShare}
+            >
+              <span className="material-symbols-outlined">
+                share
+              </span>
+              Share
+            </button>
+
+            <button
+              type="button"
+              className={`article-save-button ${isSaved ? 'saved' : ''}`}
+              onClick={handleSave}
+            >
+              <span className="material-symbols-outlined">
+                {isSaved ? 'bookmark' : 'bookmark_border'}
+              </span>
+              {isSaved ? 'Saved' : 'Save'}
+            </button>
+
+          </div>
+
+          {/* Share feedback */}
+          {shareMessage && (
+            <p
+              className="article-share-feedback"
+              role="status"
+              style={{
+                color: '#81c995',
+                fontSize: '14px',
+                marginTop: '12px'
+              }}
+            >
+              {shareMessage}
+            </p>
+          )}
 
           <div className="article-image">
             <span className="material-symbols-outlined">
