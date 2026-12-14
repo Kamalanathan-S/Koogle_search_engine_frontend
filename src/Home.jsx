@@ -2,7 +2,7 @@
 import './App.css'
 import AppsMenu from './components/AppsMenu'
 import AccountMenu from './components/AccountMenu'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 function Home() {
@@ -20,6 +20,8 @@ function Home() {
 
   const fileInputRef = useRef(null)
   const imageInputRef = useRef(null)
+  const attachMenuRef = useRef(null)
+  const attachButtonRef = useRef(null)
 
   const [selectedFile, setSelectedFile] = useState('')
   const [selectedImage, setSelectedImage] = useState('')
@@ -36,7 +38,32 @@ function Home() {
 
   const lensImageInputRef = useRef(null)
 
+
+ useEffect(() => {
+  function handleClickOutside(event) {
+    const clickedInsideMenu =
+      attachMenuRef.current &&
+      attachMenuRef.current.contains(event.target)
+
+    const clickedAttachButton =
+      attachButtonRef.current &&
+      attachButtonRef.current.contains(event.target)
+
+    if (!clickedInsideMenu && !clickedAttachButton) {
+      setShowAttachMenu(false)
+    }
+  }
+
+  if (showAttachMenu) {
+    document.addEventListener('mousedown', handleClickOutside)
+  }
+
+  return () => {
+    document.removeEventListener('mousedown', handleClickOutside)
+  }
+}, [showAttachMenu])
   // Voice search
+
   const handleVoiceSearch = () => {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition
@@ -198,18 +225,19 @@ function Home() {
 
         {/* Add attachment button */}
         <button
-          type="button"
-          className="icon-button"
-          aria-label="Add"
-          aria-expanded={showAttachMenu}
-          onClick={() => setShowAttachMenu(!showAttachMenu)}
-        >
+  type="button"
+  className="icon-button"
+  ref={attachButtonRef}
+  aria-label="Add"
+  aria-expanded={showAttachMenu}
+  onClick={() => setShowAttachMenu(!showAttachMenu)}
+>
           <span className="material-symbols-outlined">add</span>
         </button>
 
         {/* Attachment menu */}
         {showAttachMenu && (
-          <div className="attach-menu">
+          <div className="attach-menu" ref={attachMenuRef}>
 
             <button
               type="button"
