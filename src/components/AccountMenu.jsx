@@ -1,23 +1,36 @@
-import { useState, useEffect, useRef } from 'react'
 
+import { useState, useEffect, useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 function AccountMenu() {
   const [selectedOption, setSelectedOption] = useState('')
   const [showAccount, setShowAccount] = useState(false)
+
   const accountRef = useRef(null)
+  const navigate = useNavigate()
+
   useEffect(() => {
-  function handleClickOutside(event) {
-    if (accountRef.current && !accountRef.current.contains(event.target)) {
-      setShowAccount(false)
+    function handleClickOutside(event) {
+      if (
+        accountRef.current &&
+        !accountRef.current.contains(event.target)
+      ) {
+        setShowAccount(false)
+      }
     }
-  }
 
-  document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('mousedown', handleClickOutside)
 
-  return () => {
-    document.removeEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
+
+  function openSavedArticles() {
+    setShowAccount(false)
+    setSelectedOption('')
+    navigate('/saved-articles')
   }
-}, [])
 
   return (
     <div className="account-wrapper" ref={accountRef}>
@@ -41,39 +54,43 @@ function AccountMenu() {
           <div className="account-options">
 
             <div
-                className="account-option"
-                onClick={() => setSelectedOption('Manage your account')}
+              className="account-option"
+              onClick={() => setSelectedOption('Manage your account')}
             >
-              <span className="material-symbols-outlined">
-                person
-              </span>
+              <span className="material-symbols-outlined">person</span>
               <p>Manage your account</p>
             </div>
 
-            <div className="account-option"
-            onClick={() => setSelectedOption('Add another account')}
+            {/* Saved Articles */}
+            <div
+              className="account-option"
+              onClick={openSavedArticles}
             >
-              <span className="material-symbols-outlined">
-                person_add
-              </span>
+              <span className="material-symbols-outlined">bookmark</span>
+              <p>Saved Articles</p>
+            </div>
+
+            <div
+              className="account-option"
+              onClick={() => setSelectedOption('Add another account')}
+            >
+              <span className="material-symbols-outlined">person_add</span>
               <p>Add another account</p>
             </div>
 
-            <div className="account-option"
-            onClick={() => setSelectedOption('Account settings')}
+            <div
+              className="account-option"
+              onClick={() => setSelectedOption('Account settings')}
             >
-              <span className="material-symbols-outlined">
-                settings
-              </span>
+              <span className="material-symbols-outlined">settings</span>
               <p>Account settings</p>
             </div>
 
-            <div className="account-option"
-            onClick={() => setSelectedOption('Privacy and security')}
+            <div
+              className="account-option"
+              onClick={() => setSelectedOption('Privacy and security')}
             >
-              <span className="material-symbols-outlined">
-                shield
-              </span>
+              <span className="material-symbols-outlined">shield</span>
               <p>Privacy and security</p>
             </div>
 
@@ -82,15 +99,18 @@ function AccountMenu() {
           <div className="account-footer">
             <p>KOOGLE Account Management</p>
           </div>
+
           {selectedOption !== '' && (
-  <div className="account-message">
-    <h3>{selectedOption}</h3>
-    <p>This feature will be connected to your KOOGLE account later.</p>
-    <button onClick={() => setSelectedOption('')}>
-      Back
-    </button>
-  </div>
-)}
+            <div className="account-message">
+              <h3>{selectedOption}</h3>
+              <p>
+                This feature will be connected to your KOOGLE account later.
+              </p>
+              <button onClick={() => setSelectedOption('')}>
+                Back
+              </button>
+            </div>
+          )}
 
         </div>
       )}

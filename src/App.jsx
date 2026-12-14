@@ -7,6 +7,7 @@ import News from './News'
 import Images from './Images'
 import SearchConsole from './SearchConsole'
 import Article from './Article'
+import SavedArticles from './SavedArticles'
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
       <Route path="/images" element={<Images />} />
       <Route path="/search-console" element={<SearchConsole />} />
       <Route path="/article" element={<Article />} />
+      <Route path="/saved-articles" element={<SavedArticles />} />
     </Routes>
   )
 }
