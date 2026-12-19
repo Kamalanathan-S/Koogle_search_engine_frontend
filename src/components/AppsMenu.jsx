@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 function AppsMenu() {
-
   const [showApps, setShowApps] = useState(false)
 
   const appsMenuRef = useRef(null)
@@ -11,9 +10,7 @@ function AppsMenu() {
   const location = useLocation()
   const navigate = useNavigate()
 
-  // Close the menu when clicking outside
   useEffect(() => {
-
     function handleClickOutside(event) {
       if (
         appsMenuRef.current &&
@@ -30,7 +27,6 @@ function AppsMenu() {
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
     }
-
   }, [showApps])
 
   const apps = [
@@ -48,20 +44,24 @@ function AppsMenu() {
       name: 'News',
       icon: 'newspaper',
       path: '/news'
+    },
+    {
+      name: 'KOOGLE Account',
+      icon: 'account_circle',
+      path: '/account'
     }
   ]
 
-  const availableApps = apps.filter((app) => {
-    return app.path !== location.pathname
-  })
+  const availableApps = apps.filter(
+    app => app.path !== location.pathname
+  )
 
   return (
     <div className="apps-wrapper" ref={appsMenuRef}>
-
       <button
         type="button"
         className="nav-icon"
-        aria-label="Google apps"
+        aria-label="KOOGLE apps"
         aria-expanded={showApps}
         onClick={() => setShowApps(!showApps)}
       >
@@ -72,8 +72,7 @@ function AppsMenu() {
 
       {showApps && (
         <div className="apps-menu">
-
-          {availableApps.map((app) => (
+          {availableApps.map(app => (
             <button
               type="button"
               className="app-item"
@@ -90,10 +89,8 @@ function AppsMenu() {
               <p>{app.name}</p>
             </button>
           ))}
-
         </div>
       )}
-
     </div>
   )
 }

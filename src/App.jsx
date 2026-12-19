@@ -1,4 +1,3 @@
-
 import { Routes, Route } from 'react-router-dom'
 
 import Home from './Home'
@@ -8,6 +7,7 @@ import Images from './Images'
 import SearchConsole from './SearchConsole'
 import Article from './Article'
 import SavedArticles from './SavedArticles'
+import Account from './Account'
 
 function App() {
   return (
@@ -19,6 +19,7 @@ function App() {
       <Route path="/search-console" element={<SearchConsole />} />
       <Route path="/article" element={<Article />} />
       <Route path="/saved-articles" element={<SavedArticles />} />
+      <Route path="/account" element={<Account />} />
     </Routes>
   )
 }
